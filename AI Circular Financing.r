@@ -15,7 +15,7 @@ edges <- data.frame(
   amount = edges_raw$amount_usd,
   role = edges_raw$role,
   year = as.character(edges_raw$year),
-  deal = edges_raw$deal
+  deal = edges_raw$grouped_deal
 )
 
 
@@ -26,11 +26,17 @@ nodes <- data.frame(
   group = as.character(nodes_raw$group)
 )
 
-print(unique(edges$role))
-role_color <- c(
-  "Manufacturing" = "#7851A9",
-  "Frontier Lab" = "black"
+#Coloring of Deals
+deal_colors <- c(
+  "Commercial Agreements and Deals" = "#A85EDE",
+  "Equity, Debt and Hybrid Instruments" = "#695EDE",
+  "Risk Backing and Real Estate" = "#E2755A",
+  "Acquisitions and Team Buyouts" = "#341DD7"
 )
+
+edges$deal_colors <- deal_colors[edges$deal]
+edges$color.highlight <- edges$deal_colors
+edges$color.hover <- edges$deal_colors
 
 map <- visNetwork(nodes, edges) |>
   visNodes(
@@ -39,6 +45,12 @@ map <- visNetwork(nodes, edges) |>
     font = list(colour = "#FAFAFA", size = 20, face = "Times New Roman")
   ) |>
   visEdges(width = 1.6, arrows = "to") |>
-  visInteraction(zoomView = TRUE)
+  visInteraction(zoomView = TRUE) |>
+  visOptions(
+    highlightNearest = list(
+      enabled = TRUE,
+      degree = 1
+    )
+  )
 
 map
