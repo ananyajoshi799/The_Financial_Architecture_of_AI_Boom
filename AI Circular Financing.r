@@ -51,7 +51,7 @@ nodes$size <- pmax(
 )
 
 #Mapping
-map <- visNetwork(nodes, edges) |>
+map <- visNetwork(nodes, edges, width = "100%" , height = "100vh") |>
   visNodes(
     shape = "dot",
     borderWidth = 1,
