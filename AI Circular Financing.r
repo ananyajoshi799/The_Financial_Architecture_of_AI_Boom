@@ -1,6 +1,7 @@
 library(tidyverse)
 library(igraph)
 library(visNetwork)
+library(htmlwidgets)
 
 edges_raw <- read.csv("/Users/ananyajoshi/Downloads/AI_Network_Edges.csv")
 nodes_raw <- read.csv("/Users/ananyajoshi/Downloads/AI_Network_Nodes.csv")
@@ -65,5 +66,9 @@ map <- visNetwork(nodes, edges) |>
     )
   )
 
-map
-
+visSave(
+  map,
+  file = "map.html",
+  selfcontained = TRUE,
+  background = "#FFFFFF"
+)
