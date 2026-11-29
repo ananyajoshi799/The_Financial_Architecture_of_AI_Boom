@@ -1,11 +1,9 @@
 library(tidyverse)
 library(igraph)
 library(visNetwork)
-library(htmlwidgets)
 
 edges_raw <- read.csv("/Users/ananyajoshi/Downloads/AI_Network_Edges.csv")
 nodes_raw <- read.csv("/Users/ananyajoshi/Downloads/AI_Network_Nodes.csv")
-
 
 #Creation of edges and nodes data frames
 edges <- data.frame(
@@ -18,11 +16,10 @@ edges <- data.frame(
   deal = edges_raw$grouped_deal
 )
 
-
 nodes <- data.frame(
   id = as.character(nodes_raw$id),
   label = nodes_raw$label,
-  market_cap = nodes_raw$market_cap_amt,
+  market_cap = as.numeric(nodes_raw$market_cap_amt),
   group = as.character(nodes_raw$group)
 )
 
@@ -34,10 +31,25 @@ deal_colors <- c(
   "Acquisitions and Team Buyouts" = "#341DD7"
 )
 
+#color for the arrows
 edges$deal_colors <- deal_colors[edges$deal]
+edges$color.color <- deal_colors[edges$deal]
 edges$color.highlight <- edges$deal_colors
 edges$color.hover <- edges$deal_colors
 
+#colors for the circle
+nodes$color.background <- "#FDF5FF"
+nodes$color.boarder <- "#CEBDFF"
+
+#Sizing the circle
+max_cap <- max(nodes$market_cap, na.rm = TRUE)
+
+nodes$size <- pmax(
+  12,
+  60 * sqrt(nodes$market_cap/ max_cap)
+)
+
+#Mapping
 map <- visNetwork(nodes, edges) |>
   visNodes(
     shape = "dot",
@@ -54,3 +66,4 @@ map <- visNetwork(nodes, edges) |>
   )
 
 map
+
