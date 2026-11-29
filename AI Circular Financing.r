@@ -3,9 +3,6 @@ library(igraph)
 library(visNetwork)
 library(htmlwidgets)
 
-Sys.which("pandoc")
-rmarkdown::pandoc_available()
-
 edges_raw <- read.csv("/Users/ananyajoshi/Downloads/AI_Network_Edges.csv")
 nodes_raw <- read.csv("/Users/ananyajoshi/Downloads/AI_Network_Nodes.csv")
 
