@@ -39,22 +39,22 @@ edges$color.highlight <- edges$deal_colors
 edges$color.hover <- edges$deal_colors
 
 #colors for the circle
-nodes$color.background <- "#FDF5FF"
-nodes$color.boarder <- "#CEBDFF"
+nodes$color.background <- "#efedef"
+nodes$color.border <- "#202020"
 
 #Sizing the circle
 max_cap <- max(nodes$market_cap, na.rm = TRUE)
 
 nodes$size <- pmax(
-  12,
-  60 * sqrt(nodes$market_cap/ max_cap)
+  20,
+  90 * sqrt(nodes$market_cap/ max_cap)
 )
 
 #Mapping
-map <- visNetwork(nodes, edges, width = "100%" , height = "100vh") |>
+map <- visNetwork(nodes, edges) |>
   visNodes(
     shape = "dot",
-    borderWidth = 1,
+    borderWidth = 0.5,
     font = list(colour = "#FAFAFA", size = 20, face = "Times New Roman")
   ) |>
   visEdges(width = 1.6, arrows = "to") |>
@@ -64,6 +64,16 @@ map <- visNetwork(nodes, edges, width = "100%" , height = "100vh") |>
       enabled = TRUE,
       degree = 1
     )
+  ) |>
+  visEvents(
+    type = "once",
+    stabilized = "function() {
+      this.focus('Nvidia', {
+        scale: 1.2,
+        locked: false,
+        animation: false
+      });
+    }"
   )
 
 visSave(
@@ -72,3 +82,5 @@ visSave(
   selfcontained = TRUE,
   background = "#FFFFFF"
 )
+
+map
