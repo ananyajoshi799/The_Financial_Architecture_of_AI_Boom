@@ -74,6 +74,12 @@ map <- visNetwork(nodes, edges) |>
         animation: false
       });
     }"
+  ) |>
+  visPhysics(
+    enabled = TRUE,
+    solver = "repulsion",
+    list(gravitationalCenter = 4.0,
+    avoidOverlap = 3)
   )
 
 visSave(
